@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./StudentPortal.css";
 
-const API = "http://https://eventease-backend-1qs0.onrender.com/api/student/auth";
+const API = "https://eventease-backend-1qs0.onrender.com/api/student/auth";
 
 function StudentPortal() {
   const [page, setPage] = useState("login");
