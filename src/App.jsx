@@ -18,6 +18,13 @@ function AdminPortal() {
   const [loginLoading, setLoginLoading] = useState(false);
 
   const [students, setStudents] = useState([]);
+  const [studentForm, setStudentForm] = useState({
+    name: "",
+    email: "",
+    department: "",
+    nss_member: "1",
+  });
+  const [studentSaving, setStudentSaving] = useState(false);
   const [events, setEvents] = useState([]);
   const [announcements, setAnnouncements] = useState([]);
   const [registrations, setRegistrations] = useState([]);
@@ -259,6 +266,46 @@ function AdminPortal() {
   const lowAttendanceStudents = studentAttendanceAnalytics.filter(
     (student) => student.marked > 0 && student.rate < 75
   );
+
+  // STUDENT MANAGEMENT
+
+  const handleStudentChange = (e) => {
+    setStudentForm((previous) => ({
+      ...previous,
+      [e.target.name]: e.target.value,
+    }));
+  };
+
+  const handleStudentSubmit = async (e) => {
+    e.preventDefault();
+    setStudentSaving(true);
+
+    try {
+      const response = await apiFetch(`${API}/students`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: studentForm.name.trim(),
+          email: studentForm.email.trim().toLowerCase(),
+          department: studentForm.department.trim(),
+          nss_member: Number(studentForm.nss_member),
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || data.error || "Unable to add student.");
+      }
+
+      alert(data.message || "Student added successfully!");
+      setStudentForm({ name: "", email: "", department: "", nss_member: "1" });
+      await fetchData();
+    } catch (error) {
+      alert(error.message || "Unable to add student. Please try again.");
+    } finally {
+      setStudentSaving(false);
+    }
+  };
 
   // EVENT MANAGEMENT
 
@@ -1032,6 +1079,85 @@ function AdminPortal() {
           <div className="section-header">
             <h2>Student Management</h2>
             <p>View registered student information.</p>
+          </div>
+
+          <form className="management-form" onSubmit={handleStudentSubmit}>
+            <div className="form-title">
+              <h3>Add New Student</h3>
+              <p>Enter the student details to add them to the NSS database.</p>
+            </div>
+
+            <div className="form-grid">
+              <div className="form-field">
+                <label htmlFor="student-name">Student Name</label>
+                <input
+                  id="student-name"
+                  type="text"
+                  name="name"
+                  placeholder="Enter student name"
+                  value={studentForm.name}
+                  onChange={handleStudentChange}
+                  maxLength="100"
+                  required
+                />
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="student-email">Email</label>
+                <input
+                  id="student-email"
+                  type="email"
+                  name="email"
+                  placeholder="Enter student email"
+                  value={studentForm.email}
+                  onChange={handleStudentChange}
+                  maxLength="100"
+                  required
+                />
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="student-department">Department</label>
+                <input
+                  id="student-department"
+                  type="text"
+                  name="department"
+                  placeholder="e.g. IT, CSE, ECE"
+                  value={studentForm.department}
+                  onChange={handleStudentChange}
+                  maxLength="50"
+                  required
+                />
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="student-nss-membership">NSS Membership</label>
+                <select
+                  id="student-nss-membership"
+                  name="nss_member"
+                  value={studentForm.nss_member}
+                  onChange={handleStudentChange}
+                  required
+                >
+                  <option value="1">NSS Member</option>
+                  <option value="0">Not an NSS Member</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="form-actions">
+              <button type="submit" className="primary-action" disabled={studentSaving}>
+                {studentSaving ? "Adding Student..." : "Add Student"}
+              </button>
+            </div>
+          </form>
+
+          <div className="table-heading">
+            <div>
+              <h3>Registered Students</h3>
+              <p>View the students currently registered in the system.</p>
+            </div>
+            <span className="event-count">{students.length} Students</span>
           </div>
 
           {loading ? (

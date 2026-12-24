@@ -778,6 +778,58 @@ app.get("/api/students", (req, res) => {
     }
   );
 });
+// ADD NEW STUDENT (ADMIN ONLY)
+app.post("/api/students", (req, res) => {
+  const { name, email, department, nss_member } = req.body;
+
+  if (!name?.trim() || !email?.trim() || !department?.trim()) {
+    return res.status(400).json({
+      message: "Name, email and department are required."
+    });
+  }
+
+  const normalizedEmail = email.trim().toLowerCase();
+  const membership = Number(nss_member);
+
+  if (![0, 1].includes(membership)) {
+    return res.status(400).json({
+      message: "Invalid NSS membership status."
+    });
+  }
+
+  const sql = `
+    INSERT INTO students
+    (name, email, department, nss_member, email_verified)
+VALUES (?, ?, ?, ?, 0)
+  `;
+
+  db.query(
+    sql,
+    [name.trim(), normalizedEmail, department.trim(), membership],
+    (err, result) => {
+      if (err) {
+        if (err.code === "ER_DUP_ENTRY") {
+          return res.status(409).json({
+            message: "This email is already registered."
+          });
+        }
+
+        console.error("Add student error:", err);
+
+        return res.status(500).json({
+          message: "Unable to add student."
+        });
+      }
+
+      return res.status(201).json({
+        message: "Student added successfully!",
+        student_id: result.insertId
+      });
+    }
+  );
+});
+
+ 
 // ==========================================
 // ADMIN CERTIFICATE MANAGEMENT
 // ==========================================
