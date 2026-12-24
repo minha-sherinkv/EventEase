@@ -14,6 +14,7 @@ const crypto = require("crypto");
 const { sendOTPEmail } = require("./email");
 
 const app = express();
+app.set("trust proxy", 1);
 // Login rate limiter
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
