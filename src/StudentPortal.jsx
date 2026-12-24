@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./StudentPortal.css";
 
-const API = "http://localhost:5000/api/student/auth";
+const API = "http://https://eventease-backend-1qs0.onrender.com/api/student/auth";
 
 function StudentPortal() {
   const [page, setPage] = useState("login");
@@ -42,7 +42,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/student/events",
+        "http://https://eventease-backend-1qs0.onrender.com/api/student/events",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -77,7 +77,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/student/registrations",
+        "http://https://eventease-backend-1qs0.onrender.com/api/student/registrations",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -128,7 +128,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/student/announcements",
+        "http://https://eventease-backend-1qs0.onrender.com/api/student/announcements",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -167,7 +167,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/student/attendance",
+        "http://https://eventease-backend-1qs0.onrender.com/api/student/attendance",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -206,7 +206,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/student/certificates",
+        "http://https://eventease-backend-1qs0.onrender.com/api/student/certificates",
         {
           headers: {
             Authorization: `Bearer ${token}`

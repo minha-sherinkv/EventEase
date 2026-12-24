@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import StudentPortal from "./StudentPortal";
 
-const API = "http://localhost:5000/api";
+const API = "http://https://eventease-backend-1qs0.onrender.com/api";
 
 function AdminPortal() {
   const [token, setToken] = useState(() => localStorage.getItem("eventease_token"));
