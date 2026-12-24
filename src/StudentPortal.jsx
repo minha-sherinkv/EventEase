@@ -42,7 +42,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://https://eventease-backend-1qs0.onrender.com/api/student/events",
+        "https://eventease-backend-1qs0.onrender.com/api/student/events",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -77,7 +77,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://https://eventease-backend-1qs0.onrender.com/api/student/registrations",
+        "https://eventease-backend-1qs0.onrender.com/api/student/registrations",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -128,7 +128,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://https://eventease-backend-1qs0.onrender.com/api/student/announcements",
+        "https://eventease-backend-1qs0.onrender.com/api/student/announcements",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -167,7 +167,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://https://eventease-backend-1qs0.onrender.com/api/student/attendance",
+        "https://eventease-backend-1qs0.onrender.com/api/student/attendance",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -206,7 +206,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://https://eventease-backend-1qs0.onrender.com/api/student/certificates",
+        "https://eventease-backend-1qs0.onrender.com/api/student/certificates",
         {
           headers: {
             Authorization: `Bearer ${token}`
